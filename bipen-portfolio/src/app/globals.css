@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --bg: #0A0A0F;
+  --surface: #111118;
+  --card: #16161F;
+  --border: #252532;
+  --border-soft: #1E1E2A;
+  --text: #E8E8F0;
+  --muted: #7070A0;
+  --subtle: #3A3A55;
+  --accent: #00D4AA;
+  --accent-dim: #00D4AA22;
+  --accent-glow: #00D4AA15;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F5F5FA;
+    --surface: #EBEBF5;
+    --card: #FFFFFF;
+    --border: #D8D8E8;
+    --border-soft: #E2E2F0;
+    --text: #111118;
+    --muted: #5A5A80;
+    --subtle: #CACAD8;
+    --accent: #009E7F;
+    --accent-dim: #009E7F18;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.cursor-blink {
+  animation: blink 1.1s step-end infinite;
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .pulse-dot {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
